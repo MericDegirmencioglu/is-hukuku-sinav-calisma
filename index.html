@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İş Hukuku & İş Sağlığı/Güvenliği — Sınav Çalışma Sitesi</title>
+<style>
+  :root{
+    --bg:#0f1729; --panel:#16203a; --panel2:#1e2b4e;
+    --accent:#4f8cff; --accent2:#22d3ee; --good:#22c55e; --bad:#ef4444;
+    --text:#e8eef9; --muted:#9fb0cc; --line:#2a3a5e; --gold:#fbbf24;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#0b1222,#0f1729 40%,#111b34);color:var(--text);
+    line-height:1.65;min-height:100vh;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(13,20,38,.82);border-bottom:1px solid var(--line)}
+  .head-inner{max-width:1080px;margin:0 auto;padding:14px 20px}
+  h1.site{font-size:19px;font-weight:700;letter-spacing:.2px}
+  h1.site span{color:var(--accent2)}
+  .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+  nav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .tab{cursor:pointer;border:1px solid var(--line);background:var(--panel);
+    padding:9px 16px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);
+    transition:.15s;user-select:none}
+  .tab:hover{border-color:var(--accent);color:var(--text)}
+  .tab.active{background:linear-gradient(135deg,var(--accent),#3b6fd4);color:#fff;border-color:transparent;
+    box-shadow:0 4px 18px rgba(79,140,255,.35)}
+  main{max-width:1080px;margin:0 auto;padding:26px 20px 80px}
+  section{display:none;animation:fade .35s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ÖZET */
+  .summary h2{font-size:22px;margin:34px 0 6px;color:#fff;display:flex;align-items:center;gap:10px}
+  .summary h2:first-child{margin-top:0}
+  .summary h2 .num{background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#06101f;width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;
+    font-size:15px;font-weight:800;flex:none}
+  .summary h3{font-size:16.5px;margin:20px 0 6px;color:var(--accent2)}
+  .summary p{margin:8px 0;color:var(--text)}
+  .summary ul{margin:8px 0 8px 4px;padding-left:20px}
+  .summary li{margin:5px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin:16px 0}
+  .pill{display:inline-block;background:#0c1830;border:1px solid var(--accent);color:var(--accent2);
+    font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin:0 4px 4px 0}
+  .madde{color:var(--gold);font-weight:700}
+  .key{background:rgba(251,191,36,.14);border-left:3px solid var(--gold);padding:10px 14px;
+    border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px}
+  .key b{color:var(--gold)}
+  .exam{background:rgba(239,68,68,.13);border:1px solid #b3372f;border-left:4px solid var(--bad);
+    padding:11px 15px 11px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14.5px;position:relative}
+  .exam::before{content:"⭐ SINAVDA ÇIKMASI MUHTEMEL";display:block;font-size:10.5px;font-weight:800;
+    letter-spacing:.8px;color:#ff8a80;margin-bottom:5px}
+  .exam b{color:#ffb4ad}
+  mark{background:rgba(239,68,68,.30);color:#fff;padding:0 4px;border-radius:4px;font-weight:600}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+  th{background:#0c1830;color:var(--accent2)}
+  td b{color:var(--gold)}
+  .intro-box{background:linear-gradient(135deg,#16294d,#152038);border:1px solid var(--accent);
+    border-radius:14px;padding:18px 22px;margin-bottom:10px}
+
+  /* TEST */
+  .test-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;
+    position:sticky;top:122px;z-index:30;margin-bottom:18px}
+  .score{font-size:15px;font-weight:700}
+  .score b{color:var(--accent2)}
+  .btn{cursor:pointer;border:none;border-radius:10px;padding:9px 16px;font-size:13.5px;font-weight:700;
+    color:#fff;background:linear-gradient(135deg,var(--accent),#3b6fd4);transition:.15s}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--text)}
+  .q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+  .q-no{color:var(--accent2);font-weight:800;font-size:13px;letter-spacing:.5px}
+  .q-text{font-weight:600;margin:6px 0 14px;font-size:15.5px}
+  .opt{display:block;border:1px solid var(--line);background:#0e1a30;border-radius:10px;
+    padding:11px 14px;margin:8px 0;cursor:pointer;transition:.12s;font-size:14.5px}
+  .opt:hover{border-color:var(--accent)}
+  .opt .lt{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;
+    background:#1b2c4e;color:var(--accent2);font-weight:800;font-size:12px;margin-right:10px;vertical-align:middle}
+  .opt.correct{border-color:var(--good);background:rgba(34,197,94,.14)}
+  .opt.correct .lt{background:var(--good);color:#04210f}
+  .opt.wrong{border-color:var(--bad);background:rgba(239,68,68,.14)}
+  .opt.wrong .lt{background:var(--bad);color:#2a0606}
+  .opt.disabled{cursor:default;pointer-events:none;opacity:.92}
+  .exp{margin-top:10px;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);
+    padding-top:10px;display:none}
+  .exp.show{display:block}
+  .exp b{color:var(--gold)}
+
+  /* KARTLAR */
+  .fc-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+  .fc-stage{display:grid;place-items:center;padding:10px 0}
+  .flash{width:100%;max-width:640px;height:340px;perspective:1600px;cursor:pointer}
+  .flash-inner{position:relative;width:100%;height:100%;transition:transform .55s;
+    transform-style:preserve-3d}
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:30px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    border:1px solid var(--line)}
+  .front{background:linear-gradient(150deg,#1a2b50,#16203a)}
+  .back{background:linear-gradient(150deg,#10322a,#123a30);transform:rotateY(180deg);border-color:#1f6b54}
+  .face .tag{position:absolute;top:16px;left:18px;font-size:11px;font-weight:800;letter-spacing:1px;
+    color:var(--accent2);text-transform:uppercase}
+  .back .tag{color:#34d399}
+  .face .cnt{position:absolute;top:16px;right:18px;font-size:12px;color:var(--muted)}
+  .front .txt{font-size:20px;font-weight:700;line-height:1.5}
+  .back .txt{font-size:16.5px;line-height:1.6}
+  .hint{position:absolute;bottom:16px;font-size:11.5px;color:var(--muted)}
+  .fc-nav{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:18px}
+  .fc-progress{height:6px;background:#0e1a30;border-radius:6px;overflow:hidden;margin-top:14px;max-width:640px;width:100%;margin-inline:auto}
+  .fc-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.3s}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:40px}
+  @media(max-width:560px){.flash{height:380px}.test-bar{top:150px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <h1 class="site">İş Hukuku <span>&amp;</span> İş Sağlığı / Güvenliği</h1>
+    <div class="sub">Sınava Yönelik Detaylı Çalışma — Prof. Dr. Zeynep Şişli · HBY230 · İzmir Ekonomi Üniversitesi</div>
+    <nav>
+      <div class="tab active" data-t="ozet">📘 Özet</div>
+      <div class="tab" data-t="test">📝 Test (100 Soru)</div>
+      <div class="tab" data-t="kartlar">🃏 Akıl Kartları (100)</div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= ÖZET ================= -->
+  <section id="ozet" class="summary active">
+    <div class="intro-box">
+      <b>Bu özet neyi kapsıyor?</b> Ders notlarındaki tüm konular sınav odağıyla, geniş biçimde işlendi: İş hukukunun
+      tarihçesi ve niteliği, iş hukukunun tarafları ve kaynakları, 4857 sayılı İş Kanunu (amaç, kapsam, istisnalar),
+      iş sözleşmesi ve türleri, geçici iş ilişkisi, fesih türleri ve süreleri, iş güvencesi ve işe iade, çalışma
+      süreleri, denkleştirme, kısmi/telafi/fazla çalışma, 6356 sayılı Sendikalar Kanunu ve sendika özgürlüğü,
+      anayasal haklar ile 6331 sayılı İş Sağlığı ve Güvenliği Kanunu ve iş kazası/meslek hastalığı sigortası.
+      <div class="legend">
+        <span><i class="dot" style="background:#ef4444"></i> <b style="color:#ff8a80">Kırmızı kutu</b> = notlarda kırmızıyla işaretli, sınavda çıkması en muhtemel yer</span>
+        <span><i class="dot" style="background:#fbbf24"></i> <b style="color:var(--gold)">Sarı kutu</b> = ezberlenmesi gereken kritik rakam/süre</span>
+        <span><mark>Vurgu</mark> = anahtar kavram</span>
+      </div>
+    </div>
+
+    <h2><span class="num">1</span>Türkiye'de İş Hukukunun Tarihsel Gelişimi</h2>
+    <div class="card">
+      <h3>Tanzimat Öncesi Dönem</h3>
+      <p>Örf ve âdet hukuku kuralları geçerliydi. Meslekî (esnafî) kuruluşlar, <b>loncalar</b> ve <b>ahîlik</b>
+      düzeni çalışma hayatını düzenliyordu — yani <b>yazılı hukuk düzeni yoktu</b>.</p>
+      <h3>Tanzimat ve Meşrutiyet Dönemi</h3>
+      <p>Yazılı hukuk düzenine geçiş başladı. Temel düzenlemeler:</p>
+      <table>
+        <tr><th>Düzenleme</th><th>Yıl</th><th>Not</th></tr>
+        <tr><td><b>Mecelle</b></td><td>1877</td><td>Kira akdi: İcâre-i Âdemi → Roma Hukuku etkili; "nefsini kiraya veren kişi" = işçi</td></tr>
+        <tr><td>Maden Nizamnâmesi</td><td>1863</td><td>—</td></tr>
+        <tr><td>Dilaver Paşa Nizamnâmesi</td><td>1865</td><td>—</td></tr>
+        <tr><td>Maâdin Nizamnâmesi</td><td>1869</td><td>—</td></tr>
+        <tr><td>Tatil-i Eşgal Kanunu</td><td>1909</td><td>Grev/iş bırakma ile ilgili</td></tr>
+      </table>
+      <h3>Kurtuluş Savaşı Sonrası (Cumhuriyet) Dönem</h3>
+      <p><b>Ereğli Havzai Fahmiyesi Maden Amelesinin Hukukuna Müteallik Kanun — Kömür Tozları Kanunu (1921)</b>:
+      Cumhuriyet döneminin ilk önemli iş hukuku düzenlemelerindendir. Bu dönemde iş ilişkileri giderek yazılı
+      kanunlarla düzenlenmeye başlanmış, işçi-işveren ilişkisi modern anlamda şekillenmiştir.</p>
+      <div class="exam">Notlarda kırmızıyla işaretli kilit nokta: <b>Tanzimat ve Meşrutiyet dönemi</b> yazılı hukuka
+      geçişin başlangıcıdır ve <b>Mecelle (1877)</b> kira akdini (İcâre-i Âdemî) düzenleyerek <b>«nefsini kiraya veren
+      kişi» = işçi</b> tanımını getirmiştir (Roma Hukuku etkisi). Yıl–düzenleme eşleştirmeleri sıkça sorulur:
+      Maden Nizamnâmesi <b>1863</b>, Dilaver Paşa <b>1865</b>, Maâdin <b>1869</b>, Mecelle <b>1877</b>,
+      Tatil-i Eşgal <b>1909</b>, Ereğli/Kömür Tozları <b>1921</b>.</div>
+    </div>
+
+    <h2><span class="num">2</span>İş Hukukunun Niteliği</h2>
+    <div class="card">
+      <p>İş hukuku, <b>özel hukuk + kamu hukuku = karma (sosyal) hukuk</b> niteliğindedir; "işçilerin özel hukuku" olarak da anılır.</p>
+      <p><b>Kuralların özelliği:</b></p>
+      <ul>
+        <li><b>Nispi (emredici)</b>: Aksi <b>işçi lehine</b> kararlaştırılabilen kurallar.</li>
+        <li>Açık bir düzenleme olmadığında, tereddüt hâlinde <b>işçi lehine yorum</b> ilkesi uygulanır.</li>
+      </ul>
+      <p><b>İş sözleşmesinin özelliği:</b> Ekonomik ve sosyal açıların yanı sıra işçinin <b>insanî olarak korunması</b>
+      esasına dayanır. İş hukuku, tarafların eşit olmadığı (işçinin ekonomik olarak güçsüz olduğu) bir ilişkiyi
+      düzenlediğinden, klasik özel hukuktan farklı olarak <b>koruyucu (sosyal)</b> bir karaktere sahiptir.</p>
+      <p><b>Borçlar (karşılıklı):</b> İşçi → işverenin kişilik haklarına saygı, sadakat ve sağlığını koruma borcu;
+      İşveren → işçiyi gözetme, <mark>eşit işlem (eşit davranma)</mark> ve ücret ödeme borcu.</p>
+      <div class="exam">Bu başlıkta üç şey kırmızıyla işaretli ve sık sorulur: <b>(1) Karma (sosyal) hukuk</b>
+      = özel hukuk + kamu hukuku; <b>(2) Nispi emredici kural</b> = aksi yalnızca <b>işçi lehine</b>
+      kararlaştırılabilir; <b>(3) İşçi lehine yorum</b> = tereddüt hâlinde işçi lehine yorumlanır.</div>
+    </div>
+
+    <h2><span class="num">3</span>İş Hukukunun Tarafları ve Sorumlulukları</h2>
+    <div class="card">
+      <table>
+        <tr><th>Taraf</th><th>Sorumlulukları</th></tr>
+        <tr><td><b>İşveren</b></td><td>İşçiyi koruma/gözetme; ücret ödeme; iş hukukundan kaynaklanan haklara saygı; çalışma hukukundan kaynaklanan haklara saygı gösterme/uygulama.</td></tr>
+        <tr><td><b>İşçi</b></td><td>İş sözleşmesine uygun iş görme sorumluluğu; işçinin kişilik haklarına saygı gösterme ve sağlığını koruma.</td></tr>
+        <tr><td><b>Devlet</b></td><td>"Sosyal devlet" ilkesi temelinde kural koyma, organizasyon ve denetim görevleri.</td></tr>
+      </table>
+    </div>
+
+    <h2><span class="num">4</span>İş Hukukunun Konusu</h2>
+    <div class="card">
+      <p>İş hukukunun konusu <b>çalışma</b> ve <b>iş</b>'tir. Ancak iş hukuku her türlü çalışmayı değil:</p>
+      <ul>
+        <li><b>«Bağımlı çalışma»</b> (başkasının emir ve talimatı altında çalışma) ve</li>
+        <li><b>«İş sözleşmesi»</b> ile yapılan çalışmayı konu alır.</li>
+      </ul>
+      <p>Yani memurların kamu hukuku ilişkisi, bağımsız (serbest) çalışanların faaliyeti ve eser/vekâlet
+      ilişkileri kural olarak iş hukukunun konusu dışındadır.</p>
+      <div class="exam">Notlarda "bağımlı çalışma" ve "iş sözleşmesi" işaretli. Sınavda: iş hukuku <b>her çalışmayı
+      değil</b>, yalnızca <b>bağımlı çalışmayı</b> ve <b>iş sözleşmesiyle</b> yapılan çalışmayı düzenler.</div>
+    </div>
+
+    <h2><span class="num">5</span>4857 Sayılı İş Kanunu — Amaç, Kapsam ve İstisnalar</h2>
+    <div class="card">
+      <h3>Amaç ve Kapsam — <span class="madde">Madde 1</span></h3>
+      <p><b>Amaç:</b> İşverenler ile bir iş sözleşmesine dayanarak çalıştırılan işçilerin çalışma şartlarını ve
+      çalışma ortamına ilişkin hak ve sorumluluklarını düzenlemektir.</p>
+      <p><b>Kişi ve yer yönünden kapsam:</b> 4. maddedeki istisnalar dışında kalan bütün işyerlerine, bu
+      işyerlerinin işverenleri ile işveren vekillerine ve işçilerine, faaliyet konularına bakılmaksızın uygulanır.</p>
+      <div class="key">Kapsamı belirleyen iki ölçüt: <b>işçinin bir iş sözleşmesiyle çalıştırılması</b> + işin
+      <b>4. madde istisnaları dışında</b> kalması.</div>
+      <div class="exam">Madde 1, notlarda kırmızıyla çerçevelenmiş. Vurgulanan asıl fikir: Kanun, <b>işveren ile
+      bir iş sözleşmesine dayanarak çalıştırılan işçi</b> arasındaki ilişkiyi düzenler; <b>faaliyet konusuna
+      bakılmaksızın</b> bütün işyerlerine, işverenlere, <b>işveren vekillerine</b> ve işçilere uygulanır.
+      Kapsam <b>«kişi ve yer yönünden»</b> belirlenir.</div>
+
+      <h3>İstisnalar — <span class="madde">Madde 4</span> (Bu Kanun hükümleri uygulanmaz)</h3>
+      <ul>
+        <li>Deniz ve hava taşıma işlerinde,</li>
+        <li><b>50'den az</b> işçi çalıştırılan (<b>50 dâhil</b>) tarım ve orman işlerinin yapıldığı işyerlerinde,</li>
+        <li>Aile ekonomisi sınırları içinde kalan tarımla ilgili her çeşit yapı işleri,</li>
+        <li>Bir ailenin üyeleri ve <b>3'üncü dereceye kadar (3'üncü derece dâhil) hısımları</b> arasında, dışarıdan başka biri katılmayarak evlerde ve el sanatlarının yapıldığı işlerde,</li>
+        <li>Ev hizmetlerinde,</li>
+        <li>Çıraklar hakkında,</li>
+        <li>Sporcular hakkında,</li>
+        <li>Rehabilite edilenler hakkında,</li>
+        <li>507 sayılı Esnaf ve Sanatkârlar Kanununun 2. maddesinin tarifine uygun <b>üç kişinin</b> çalıştığı işyerlerinde.</li>
+      </ul>
+      <div class="exam">Madde 4 istisnalarının her maddesi notlarda tek tek daire içine alınmış — <b>klasik sınav
+      sorusu</b> "aşağıdakilerden hangisi kapsam dışındadır / hangisi değildir" şeklinde gelir. Akılda tutulacak
+      rakamlar: tarım/orman <b>50'den az (50 dâhil)</b> · hısımlık <b>3. dereceye kadar (dâhil)</b> · esnaf
+      <b>3 kişi</b>. Sayılan diğer istisnalar: <b>deniz ve hava taşıma</b>, aile ekonomisindeki tarım yapı işleri,
+      <b>ev hizmetleri</b>, <b>çıraklar</b>, <b>sporcular</b>, <b>rehabilite edilenler</b>.</div>
+    </div>
+
+    <h2><span class="num">6</span>İş Hukukunun Temel İlkeleri</h2>
+    <div class="card">
+      <ul>
+        <li><b>İşçinin Korunması</b> (en temel ilke). Hassas denge = Kamu–Toplum Yararı; Sosyal olan ile Ekonomik olan arasında. Esneklik = ekonomik krizler, durgunluk, istihdam.</li>
+        <li><b>İşçi lehine yorum</b> (amaçsal–anayasal yorum).</li>
+        <li><b>Sözleşme özgürlüğünün sınırlandırılması.</b></li>
+        <li><b>İşçinin kişiliğinin tanınması</b> — iş sözleşmesinin konusunun <b>insan emeği</b> olması.</li>
+        <li><b>İşçilerin yönetime katılmaları.</b></li>
+        <li><b>Toplu iş hukuku ve özerklik ilkesi.</b></li>
+        <li><b>İşçi sağlığı ve iş güvenliği</b> — işçinin yaşam hakkının, vücut ve ruh bütünlüğünün işyerinde ve işle ilgili korunması.</li>
+      </ul>
+      <div class="exam">Notlarda ilkeler 1'den 7'ye numaralandırılmış ve <b>«İşçinin Korunması»</b> yanına
+      <b>"en temel"</b> notu düşülmüş. Sınavda "iş hukukunun en temel ilkesi hangisidir?" → <b>İşçinin korunması</b>.
+      «İş sözleşmesinin konusunun <b>insan emeği</b> olması» ifadesi <b>işçinin kişiliğinin tanınması</b> ilkesiyle
+      eşleştirilir.</div>
+    </div>
+
+    <h2><span class="num">7</span>İş Sözleşmesi ve Unsurları</h2>
+    <div class="card">
+      <p><span class="madde">Madde 8/I</span> — İş sözleşmesi, bir tarafın (<b>işçi</b>) bağımlı olarak iş görmeyi,
+      diğer tarafın (<b>işveren</b>) da ücret ödemeyi üstlenmesinden oluşan sözleşmedir. Kanunda aksi belirtilmedikçe
+      <b>özel bir şekle tâbi değildir</b>.</p>
+      <p><b>Unsurları (3 unsur):</b></p>
+      <ul>
+        <li><b>İş</b> — işçinin gördüğü iş; bu bir <u>eser sözleşmesi (istisna) veya vekâlet değildir</u>.</li>
+        <li><b>Ücret</b> — işverenin karşı edimi.</li>
+        <li><b>Bağımlılık</b> — işçinin işverenin emir ve talimatı (yönetim hakkı) altında çalışması. İş sözleşmesini
+        diğer iş görme sözleşmelerinden (eser, vekâlet) ayıran <b>en ayırt edici unsurdur</b>.</li>
+      </ul>
+      <div class="exam">Notlarda «İş», «Ücret», «Bağımlılık» tek tek işaretli ve <b>«Eser (istisna) veya Vekâlet
+      değil»</b> kırmızıyla altı çizili. Sınav sorusu: iş sözleşmesinin unsurları = <b>iş + ücret + bağımlılık</b>;
+      tanımı <b>Madde 8/I</b>; kural olarak <b>özel bir şekle tâbi değildir</b>.</div>
+    </div>
+
+    <h2><span class="num">8</span>İş Sözleşmesi Türleri</h2>
+    <div class="card">
+      <table>
+        <tr><th>Ölçüt</th><th>Türler</th></tr>
+        <tr><td>1) Sözleşmenin süresine göre</td><td>Belirsiz süreli / Belirli süreli</td></tr>
+        <tr><td>2) Haftalık çalışma süresine göre</td><td>Tam süreli / Kısmi süreli</td></tr>
+        <tr><td>3) Sürekli olup olmamasına göre</td><td>Sürekli / Süreksiz iş sözleşmeleri</td></tr>
+        <tr><td>4) Geçici süreli sözleşmeler</td><td>(Ödünç / geçici iş ilişkisi)</td></tr>
+        <tr><td>5) Deneme süreli / Deneme süresiz</td><td>—</td></tr>
+      </table>
+      <div class="exam">Notlarda beş ölçüt 1-5 numaralandırılmış. "Hangi ayrım hangi ölçüte göredir?" sıkça sorulur:
+      <b>belirli/belirsiz</b> = süreye göre · <b>tam/kısmi</b> = haftalık çalışma süresine göre · <b>sürekli/süreksiz</b>
+      = işin niteliğine (sürekli olup olmamasına) göre.</div>
+    </div>
+
+    <h2><span class="num">9</span>Geçici (Ödünç) İş İlişkisi — <span class="madde">Madde 7</span></h2>
+    <div class="card">
+      <p>(Değişik: 6/5/2016-6715 sayılı Kanun) Geçici iş ilişkisi <b>iki yolla</b> kurulabilir:</p>
+      <ul>
+        <li><b>Özel istihdam bürosu aracılığıyla</b> (Türkiye İş Kurumunca izin verilen büro, geçici işçi sağlama sözleşmesi yaparak), veya</li>
+        <li><b>Holding bünyesinde / aynı şirketler topluluğuna bağlı başka işyerinde</b> görevlendirme suretiyle.</li>
+      </ul>
+      <p><b>Özel istihdam bürosu ile geçici iş ilişkisinin kurulabileceği başlıca hâller (Madde 7):</b></p>
+      <ul>
+        <li>a) İş Kanunu m.13/5 ve m.74'te belirtilen hâllerde, askerlik veya sözleşmenin askıda kaldığı diğer hâllerde,</li>
+        <li>b) <b>Mevsimlik tarım</b> işlerinde,</li>
+        <li>c) <b>Ev hizmetlerinde</b>,</li>
+        <li>d) İşletmenin günlük işlerinden sayılmayan ve aralıklı görülen işlerde,</li>
+        <li>e) <b>İş sağlığı ve güvenliği bakımından acil</b> olan işlerde veya üretimi önemli ölçüde etkileyen zorlayıcı nedenlerin çıkması hâlinde,</li>
+        <li>f) İşletmenin ortalama mal/hizmet üretim kapasitesinin <b>geçici ve öngörülemeyen biçimde artması</b> hâlinde,</li>
+        <li>g) Mevsimlik işler hariç dönemsellik arz eden iş artışları hâlinde.</li>
+      </ul>
+      <div class="exam">Madde 7 notlarda <b>%1000</b> notuyla işaretli. Aklında tut: geçici iş ilişkisi <b>iki yolla</b>
+      kurulur — <b>(1) özel istihdam bürosu</b> (İŞKUR izinli, geçici işçi sağlama sözleşmesi) ve <b>(2) holding /
+      aynı şirketler topluluğu</b> bünyesinde görevlendirme. Hatırlatma kalıbı: <b>M–E–A–A</b> (Mevsimlik, Ev hizmeti,
+      Acil, Artış). Değişiklik: <b>6/5/2016-6715 sayılı Kanun</b>.</div>
+    </div>
+
+    <h2><span class="num">10</span>İş Sözleşmesinin Sona Ermesi — Fesih Türleri</h2>
+    <div class="card">
+      <h3>Belirli Süreli İş Sözleşmesinin Feshi</h3>
+      <ul>
+        <li><b>1) Haklı sebeple / derhal fesih</b> (İş Kanunu m.24 ve 25),</li>
+        <li><b>2) Usulsüz fesih.</b></li>
+      </ul>
+      <p><b>İşverenin temerrüdü — <span class="madde">TBK m.408</span>:</b> İşveren, işgörme ediminin yerine getirilmesini
+      kusuruyla engeller veya edimi kabulde temerrüde düşerse, işçiye ücretini ödemekle yükümlüdür; ancak işçinin
+      bu sebeple <b>yapmaktan kurtulduğu</b> ya da başka bir iş yaparak <b>kazandığı / kazanmaktan bilerek kaçındığı</b>
+      yararlar ücretten indirilir.</p>
+      <div class="exam">TBK m.408 notlarda kalın kırmızıyla işaretli. Özü: işveren <b>temerrüde</b> düşse bile (işçi
+      çalışmaya hazır olduğu hâlde işveren kabul etmezse) <b>ücreti ödemek zorundadır</b>; ancak işçinin başka işten
+      kazandığı veya kazanmaktan kaçındığı yararlar ücretten <b>indirilir</b>.</div>
+
+      <h3>İşçinin Usulsüz Feshi — <span class="madde">TBK m.439</span></h3>
+      <p>İşçi haklı sebep olmaksızın işe başlamaz veya aniden işi bırakırsa, işveren <b>aylık ücretin dörtte birine</b>
+      eşit tazminat isteyebilir (+ ek zararlar). İşveren bu hakkını işe başlamama/işi bırakmadan başlayarak
+      <b>30 gün içinde</b> dava veya takip yoluyla kullanmazsa hak düşer.</p>
+      <div class="key"><b>30 gün içinde dava açmazsa hakkı düşer.</b> Tazminat = <b>aylık ücretin ¼'ü</b>.</div>
+      <div class="exam">Notlarda kırmızı el yazısıyla <b>"30 günde dava açmazsa hakkı düşer"</b> yazılı. Sınavda iki
+      rakam kritik: tazminat = <b>aylık ücretin dörtte biri (¼)</b>, hak düşürücü süre = <b>30 gün</b>
+      (işe başlamama / işi bırakmadan itibaren). İşverenin ayrıca ek zararlarını isteme hakkı saklıdır.</div>
+
+      <h3>Yeni İşverenin Sorumluluğu — <span class="madde">İş K. m.23</span></h3>
+      <p>İşçi, süresi belirli/belirsiz sürekli iş sözleşmesini bildirim süresine uymadan bırakıp başka işverene
+      girerse, eski sorumluluğun yanında <b>yeni işveren de</b> şu hâllerde birlikte sorumludur: (a) bu davranışa
+      yeni işveren sebep olmuşsa, (b) yeni işveren bunu bilerek işe almışsa, (c) öğrendikten sonra dahi çalıştırmaya devam ederse.</p>
+
+      <h3>Belirsiz Süreli İş Sözleşmesinin Sona Erdirilmesi</h3>
+      <ul><li><b>Süreli Fesih</b> (bildirimli)</li><li><b>Haklı / Derhal Fesih</b></li></ul>
+    </div>
+
+    <h2><span class="num">11</span>Süreli Fesih (Bildirim Süreleri) — <span class="madde">Madde 17</span></h2>
+    <div class="card">
+      <p>Belirsiz süreli iş sözleşmelerinin feshinden önce durumun diğer tarafa <b>bildirilmesi</b> gerekir.
+      Bildirim süreleri kıdeme göre:</p>
+      <table>
+        <tr><th>İşçinin kıdemi</th><th>Bildirim (önel) süresi</th></tr>
+        <tr><td>İşi <b>6 aydan az</b> sürmüş</td><td><b>2 hafta</b></td></tr>
+        <tr><td>İşi <b>6 ay – 1,5 yıl</b> sürmüş</td><td><b>4 hafta</b></td></tr>
+        <tr><td>İşi <b>1,5 yıl – 3 yıl</b> sürmüş</td><td><b>6 hafta</b></td></tr>
+        <tr><td>İşi <b>3 yıldan fazla</b> sürmüş</td><td><b>8 hafta</b></td></tr>
+      </table>
+      <div class="key">Bu süreler <b>asgari</b>dir; sözleşme ile <b>artırılabilir</b> (azaltılamaz). Ezber: <b>2-4-6-8 hafta</b>.</div>
+      <div class="exam">Tablodaki tüm satırlar notlarda kırmızıyla altı çizili. <b>Kesin ezber:</b>
+      &lt;6 ay → <b>2 hafta</b> · 6 ay–1,5 yıl → <b>4 hafta</b> · 1,5–3 yıl → <b>6 hafta</b> · &gt;3 yıl →
+      <b>8 hafta</b>. Bu süreler bildirim (önel) süresidir; uyulmazsa <b>ihbar tazminatı</b> doğar.</div>
+    </div>
+
+    <h2><span class="num">12</span>Geçerli Sebep / İş Güvencesi / İşe İade — <span class="madde">Madde 18–21</span></h2>
+    <div class="card">
+      <h3>Feshin Geçerli Sebebe Dayandırılması — <span class="madde">Madde 18</span></h3>
+      <p><b>Otuz veya daha fazla işçi</b> çalıştıran işyerlerinde <b>en az 6 aylık kıdemi olan</b> işçinin belirsiz
+      süreli sözleşmesini fesheden işveren; işçinin <b>yeterliliğinden, davranışlarından</b> ya da <b>işletmenin /
+      işyerinin / işin gereklerinden</b> kaynaklanan geçerli bir sebebe dayanmak zorundadır.</p>
+      <div class="key">İş güvencesi şartları: <b>30+ işçi</b> + <b>6 ay kıdem</b>. <b>Yer altı işlerinde kıdem şartı aranmaz.</b></div>
+      <div class="exam">Madde 18 notlarda <b>%1000</b> notu ve "<b>Yer altı işlerinde kıdem şartı aranmaz</b>" el yazısıyla
+      işaretli. İş güvencesinden yararlanma şartları sınavda mutlaka çıkar: <b>(1)</b> işyerinde en az <b>30 işçi</b>,
+      <b>(2)</b> işçinin en az <b>6 aylık kıdemi</b>, <b>(3)</b> <b>belirsiz süreli</b> iş sözleşmesi, <b>(4)</b>
+      işçinin işveren vekili olmaması. 6 aylık kıdem hesabında m.66'daki süreler dikkate alınır.</div>
+      <p><b>Geçerli sebep oluşturmayan hâller:</b> sendika üyeliği/sendikal faaliyet, sendika temsilciliği yapmak,
+      işveren aleyhine idari/adli makamlara başvurmak, ırk-renk-cinsiyet-medeni hal-hamilelik-doğum-din-siyasi görüş,
+      74. maddedeki izinlerde işe gelmemek, hastalık/kaza nedeniyle geçici devamsızlık (bekleme süresinde).</p>
+
+      <h3>Fesih Bildirimine İtiraz ve Usulü — <span class="madde">Madde 20</span></h3>
+      <p>Fesih bildiriminde sebep gösterilmediği/geçerli olmadığı iddiasıyla işçi, fesih bildiriminin tebliğinden
+      itibaren <b>bir ay içinde işe iade talebiyle arabulucuya başvurmak zorundadır</b>. Anlaşma sağlanamazsa, son
+      tutanağın düzenlendiği tarihten itibaren <b>iki hafta içinde</b> iş mahkemesinde dava açılabilir.</p>
+      <div class="key">İtiraz: <b>1 ay içinde arabulucu</b> → anlaşmazlık → <b>2 hafta içinde dava</b>. <b>İspat yükü işverene</b> aittir.</div>
+      <div class="exam">Madde 20'de "<b>1 ay içinde Arabulucuya başvurma</b>" ve "<b>2 hafta</b>" kırmızıyla el yazısıyla
+      işaretli. Sıralama net olmalı: fesih tebliği → <b>1 ay içinde arabulucu</b> (zorunlu) → anlaşma olmazsa son
+      tutanaktan itibaren <b>2 hafta içinde iş mahkemesinde dava</b>. Feshin geçerli sebebe dayandığını
+      <b>işveren</b> ispatlar; işçi, feshin başka sebebe dayandığını iddia ediyorsa onu ispatlar.</div>
+
+      <h3>Geçersiz Sebeple Yapılan Feshin Sonuçları — <span class="madde">Madde 21</span></h3>
+      <p>Fesih geçersiz sayılırsa işveren işçiyi <b>bir ay içinde işe başlatmak zorundadır</b>. Başlatmazsa işçiye
+      <b>en az 4, en çok 8 aylık ücreti</b> tutarında <b>iş güvencesi tazminatı</b> öder. Ayrıca kararın
+      kesinleşmesine kadar çalıştırılmadığı süre için <b>en çok 4 aya kadar</b> doğmuş ücret ve diğer hakları ödenir.
+      İşçi, kesinleşen kararın tebliğinden itibaren <b>10 işgünü içinde</b> işe başlamak için işverene başvurmalıdır.</p>
+      <div class="key">Özet: <b>1 ay</b> içinde işe başlat → yoksa <b>4–8 aylık</b> tazminat + <b>4 aya kadar</b> boşta geçen ücret. İşçi başvurusu: <b>10 işgünü</b>.</div>
+      <div class="exam">Notlardaki el yazısı özet birebir şöyle: "Geçerli sebebi yoksa <b>1 ay</b> içinde işe başlatmak
+      zorunda, yoksa <b>tazminat öder</b>; karar kesinleşene kadar <b>4 aya kadar ücret</b> ve hakları ödenir."
+      Dört rakam çok kritik: işe başlatma süresi <b>1 ay</b> · iş güvencesi tazminatı <b>en az 4 – en çok 8 ay</b> ·
+      boşta geçen süre ücreti <b>en çok 4 ay</b> · işçinin başvuru süresi <b>10 işgünü</b>.</div>
+    </div>
+
+    <h2><span class="num">13</span>İşçinin Haklı Nedenle Derhal Fesih Hakkı — <span class="madde">Madde 24</span></h2>
+    <div class="card">
+      <p>Süresi belirli olsun veya olmasın işçi, aşağıdaki hâllerde sözleşmeyi süresinin bitiminden önce veya
+      bildirim süresini beklemeksizin feshedebilir:</p>
+      <ul>
+        <li><b>I. Sağlık sebepleri</b> (işin işçinin sağlığı/yaşayışı için tehlikeli olması; işverenin/başka işçinin bulaşıcı veya işle bağdaşmayan hastalığı).</li>
+        <li><b>II. Ahlak ve iyiniyet kurallarına uymayan haller</b> (işverenin yanıltması, şeref/namusa dokunan söz-davranış, cinsel taciz, sataşma, ücretin ödenmemesi/eksik ödenmesi, çalışma şartlarının uygulanmaması).</li>
+        <li><b>III. Zorlayıcı sebepler</b> — işçinin çalıştığı işyerinde bir <b>haftadan fazla süre</b> ile işin durmasını gerektirecek zorlayıcı sebepler ortaya çıkması.</li>
+      </ul>
+      <div class="exam">Madde 24, notlarda baştan sona kırmızı/mavi işaretli. Üç ana başlığı ezberle:
+      <b>I. Sağlık</b> – <b>II. Ahlak ve iyiniyet kurallarına uymayan haller</b> (işverenin yanıltması, şeref/namusa
+      saldırı, <b>cinsel taciz</b>, sataşma, <b>ücretin ödenmemesi/eksik ödenmesi</b>) – <b>III. Zorlayıcı sebepler</b>.
+      Zorlayıcı sebepte işyerinde işin <b>bir haftadan fazla</b> durması şartı altı çizili.</div>
+    </div>
+
+    <h2><span class="num">14</span>İşverenin Haklı Nedenle Derhal Fesih Hakkı — <span class="madde">Madde 25</span></h2>
+    <div class="card">
+      <p>Süresi belirli olsun veya olmasın işveren, aşağıdaki hâllerde sözleşmeyi derhal feshedebilir:</p>
+      <ul>
+        <li><b>I. Sağlık sebepleri</b> — işçinin kendi kastından/derli toplu olmayan yaşayışından/içkiden doğan hastalık veya engellilik nedeniyle ardı ardına <b>3 iş günü</b> veya bir ayda <b>5 iş gününden</b> fazla devamsızlık; tedavi edilemeyecek hastalığın Sağlık Kurulunca saptanması.</li>
+        <li><b>II. Ahlak ve iyiniyet kurallarına uymayan haller</b> — işverenin yanıltılması, şeref/namusa dokunan söz-davranış, cinsel taciz, sataşma/sarhoşluk/uyuşturucu, hırsızlık/meslek sırrı ifşası, <b>7 günden fazla hapisle cezalandırılma</b>, izinsiz/haklı sebepsiz ardı ardına <b>2 işgünü</b> veya bir ayda iki defa tatil sonrası işgünü ya da bir ayda <b>3 işgünü</b> devamsızlık, görevi hatırlatıldığı halde yapmamakta ısrar, 30 günlük ücreti tutarıyla ödeyemeyecek hasar/kayıp.</li>
+        <li><b>III. Zorlayıcı sebepler.</b></li>
+        <li><b>IV. Gözaltı / tutukluluk</b> (devamsızlığın 17. maddedeki bildirim süresini aşması).</li>
+      </ul>
+      <div class="exam">Madde 25, notlarda <b>%2000</b> notuyla işaretli — en çok soru beklenen maddelerden. Sınavda
+      tuzak <b>devamsızlık rakamları</b>dır: <b>Sağlık (I):</b> kendi kusurundan ardı ardına <b>3 iş günü</b> ya da
+      bir ayda <b>5 iş gününden</b> fazla. <b>Ahlak/iyiniyet (II):</b> izinsiz ardı ardına <b>2 işgünü</b> / ayda iki
+      kez tatil sonrası işgünü / ayda <b>3 işgünü</b>; <b>7 günden fazla hapis</b>. İşveren-işçi farkı: <b>gözaltı/
+      tutukluluk</b> sadece işverenin (m.25/IV) haklı fesih sebebidir.</div>
+    </div>
+
+    <h2><span class="num">15</span>Derhal Fesih Hakkını Kullanma Süresi — <span class="madde">Madde 26</span></h2>
+    <div class="card">
+      <p>24 ve 25. maddelerdeki <b>ahlak ve iyiniyet kurallarına uymayan hâllere</b> dayanan fesih yetkisi, iki
+      taraftan birinin bu davranışı öğrendiği günden başlayarak <b>altı iş günü</b> geçtikten ve her halde fiilin
+      gerçekleşmesinden itibaren <b>bir yıl</b> sonra kullanılamaz. (İşçinin maddi çıkar sağlaması hâlinde bir yıllık
+      süre uygulanmaz.)</p>
+      <div class="key">Hak düşürücü süre: <b>6 iş günü</b> (öğrenme) / <b>1 yıl</b> (fiil). Tazminat hakları saklıdır.</div>
+      <div class="exam">Madde 26'da "<b>6 iş günü</b>" ve "<b>1 yıl</b>" kırmızıyla altı çizili. Sadece <b>ahlak ve iyiniyet
+      kurallarına aykırılık</b> (m.24/II ve m.25/II) için geçerli iki süre: davranış <b>öğrenildikten 6 iş günü</b>
+      sonra ve her hâlde <b>fiilden 1 yıl</b> sonra fesih yetkisi kullanılamaz (işçinin maddi çıkar sağladığı hâlde
+      1 yıllık süre uygulanmaz).</div>
+    </div>
+
+    <h2><span class="num">16</span>Feshe Bağlı Haklar</h2>
+    <div class="card">
+      <ul>
+        <li><b>İhbar / bildirim süreleri, önelleri ve tazminatı</b> (ihbar tazminatı),</li>
+        <li><b>Feshin geçersizliği / işe iade ve tazminatlar</b> (→ 1 ay içinde arabulucu, işe almazsa mahkeme),</li>
+        <li><b>Kıdem tazminatı</b>,</li>
+        <li><b>Yeni iş arama izni</b>.</li>
+      </ul>
+      <div class="exam">Notlarda dört hak da daire içine alınmış. Sınav sorusu "feshe bağlı haklardan hangisi
+      <b>değildir</b>?" şeklinde gelir → doğru cevap çoğu zaman <b>"grev/lokavt tazminatı"</b> gibi listede
+      olmayan bir seçenektir. Dört hak: <b>ihbar tazminatı</b>, <b>işe iade/feshin geçersizliği tazminatları</b>,
+      <b>kıdem tazminatı</b>, <b>yeni iş arama izni</b>.</div>
+    </div>
+
+    <h2><span class="num">17</span>Çalışma Süreleri</h2>
+    <div class="card">
+      <p>Haftalık çalışma süresi en çok <b>45 saat</b>tir.</p>
+      <h3>Günde 7,5 Saatten Az Çalışılması Gereken İşler</h3>
+      <ul>
+        <li><b>Su altında basınçlı hava içinde çalışmayı gerektiren işler</b> (iniş, çıkış, geçiş dâhil):
+          <ul>
+            <li>20–25 m derinlik (20 hariç) veya 2–2,5 kg/cm² basınçta → <b>7 saat</b>,</li>
+            <li>25–30 m derinlik (25 hariç) veya 2,5–3 kg/cm² basınçta → <b>6 saat</b>.</li>
+          </ul>
+        </li>
+        <li><b>Tarım ilaçları</b> kullanımı işleri.</li>
+      </ul>
+      <div class="exam">"Günde 7,5 saatten az çalışılması gereken işler nelerdir?" başlığı notlarda kırmızıyla altı
+      çizili. Ezber: <b>su altında basınçlı hava</b> işleri (iniş-çıkış-geçiş dâhil) ve <b>tarım ilaçları</b>.
+      Basınç/derinlik–saat eşleşmesi: 20–25 m / 2–2,5 kg/cm² → <b>7 saat</b>; 25–30 m / 2,5–3 kg/cm² → <b>6 saat</b>.</div>
+    </div>
+
+    <h2><span class="num">18</span>Denkleştirme Uygulaması</h2>
+    <div class="card">
+      <ul>
+        <li>Taraflar arasında <b>yazılı anlaşma</b> gerekir.</li>
+        <li>Denkleştirme süresi en çok <b>2 ay</b>; toplu iş sözleşmesi ile <b>4 aya</b> kadar uzatılabilir.</li>
+        <li><b>Turizm sektöründe</b> denkleştirme süresi <b>4 ay</b>; toplu iş sözleşmesi ile <b>6 aya</b> kadar artırılabilir.</li>
+        <li>Günlük çalışma süresi hiçbir şekilde <b>11 saati</b> geçemez.</li>
+        <li>Denkleştirme döneminde haftalık <b>ortalama 45 saat</b> olmalıdır.</li>
+      </ul>
+      <div class="key">Denkleştirme: <b>2 ay</b> (TİS ile 4 ay), turizm <b>4 ay</b> (TİS ile 6 ay), günlük max <b>11 saat</b>, ort. <b>45 saat</b>.</div>
+      <div class="exam">Notlarda "<b>2 ay</b>", "<b>4 aya kadar</b>", "turizm <b>4 ay</b> / <b>6 aya kadar</b>" işaretli.
+      Tuzak: süreler ve sektör. Genel kural <b>2 ay</b> (TİS ile <b>4 ay</b>); <b>turizm</b> sektöründe <b>4 ay</b>
+      (TİS ile <b>6 ay</b>). Her hâlde günlük çalışma <b>11 saati</b> aşamaz ve dönem ortalaması <b>45 saat</b> olur;
+      denkleştirme için taraflar arasında <b>yazılı anlaşma</b> şarttır.</div>
+    </div>
+
+    <h2><span class="num">19</span>Kısmi Süreli Çalışma</h2>
+    <div class="card">
+      <p>İşyerinde tam süreli iş sözleşmesi ile yapılan <b>emsal çalışmanın üçte ikisine (2/3)</b> kadar yapılan
+      çalışmaya kısmi süreli çalışma denir.</p>
+      <p><b>Örnek:</b> Emsal işçi haftada <b>45 saat</b> çalışıyorsa, o işyeri için <b>30 saat ve daha az</b> süreyle
+      yapılan çalışmalar kısmi sürelidir.</p>
+      <div class="key">Kısmi süreli sınırı: emsalin <b>2/3'ü</b> → 45 saat için <b>30 saat ve altı</b>.</div>
+      <div class="exam">Notlarda "<b>45 saat</b>" ve "<b>30 saat</b>" altı çizili. Sınav sorusu rakamla gelir: emsal işçi
+      <b>45 saat</b> çalışıyorsa kısmi süreli sınırı = 45'in <b>2/3'ü = 30 saat ve altı</b>. Tam süreliye geçmek
+      isteyen kısmi süreli işçi, işverene <b>en az 1 ay önce yazılı</b> bildirmelidir.</div>
+    </div>
+
+    <h2><span class="num">20</span>Telafi Çalışması</h2>
+    <div class="card">
+      <p>İşyerinde; (1) zorunlu nedenlerle işin durması, (2) ulusal bayram/genel tatillerden önce-sonra işyerinin
+      tatil edilmesi veya normal çalışmanın önemli ölçüde altında çalışılması, (3) işçinin talebiyle yasal izinleri
+      dışında izin verilmesi hâllerinde, çalışılmayan süreler için yaptırılan çalışmaya <b>telafi çalışması</b> denir.</p>
+      <div class="key">Telafi çalışması <b>fazla çalışma sayılmaz</b>. <b>2 ay</b> içinde yaptırılır, günde en çok <b>3 saat</b> (günlük max 11 saati aşmamak), tatil günlerinde yaptırılamaz.</div>
+      <div class="exam">Notlarda üç sebep (zorunlu nedenle durma, bayram/tatil çevresi tatil, işçi talebiyle izin) tek
+      tek işaretli. En sevilen tuzak: <b>telafi çalışması fazla çalışma SAYILMAZ</b> ve bu süreler için <b>zamlı ücret
+      ödenmez</b>. Sınır: <b>2 ay</b> içinde, günde en çok <b>3 saat</b>, <b>tatil günlerinde yaptırılamaz</b>.</div>
+    </div>
+
+    <h2><span class="num">21</span>Fazla Çalışma ve Fazla Süreli Çalışma</h2>
+    <div class="card">
+      <table>
+        <tr><th>Kavram</th><th>Tanım</th><th>Ücret zammı</th></tr>
+        <tr><td><b>Fazla çalışma</b></td><td>Haftalık <b>45 saati aşan</b> çalışma</td><td>Saat ücretinin <b>%50 fazlası</b></td></tr>
+        <tr><td><b>Fazla süreli çalışma</b></td><td>Haftalık süre 45 saatin <b>altında belirlenmişse</b>, ortalama haftalık süreyi aşan ve <b>45 saate kadar</b> yapılan çalışma</td><td>Saat ücretinin <b>%25 fazlası</b></td></tr>
+      </table>
+      <div class="key">Fazla saatlerle çalışmak için <b>işçinin onayı</b> gerekir. Fazla çalışma süresi toplamı bir yılda
+      <b>270 saatten</b> fazla olamaz.</div>
+      <div class="exam">Notlardaki el yazısı örnekler birebir sınav mantığı: <b>"45 saati aştı = fazla çalışma →
+      %50 zamlı ücret ödemek zorunda"</b> (ör. 50 saat çalışıldıysa 5 saat fazla çalışmadır). <b>"Ama haftalık 40 saat
+      belirlenmiş, işçi 45 saat yaptıysa = fazla süreli çalışma → %25 zamlı"</b>. İki ölçüt: zam oranı (<b>%50</b> vs
+      <b>%25</b>) + <b>işçi onayı</b> + yıllık <b>270 saat</b> sınırı.</div>
+      <p><b>Örnek:</b> 45 saati aştıysa → fazla çalışma, %50 zamlı ücret. Sözleşmeyle 40 saat belirlenmiş, işçi 45 saat
+      yaptıysa → o 5 saat <b>fazla süreli çalışma</b>, %25 zamlı.</p>
+    </div>
+
+    <h2><span class="num">22</span>6356 Sayılı Sendikalar ve Toplu İş Sözleşmesi Kanunu — <span class="madde">Madde 1</span></h2>
+    <div class="card">
+      <p><b>Amaç:</b> İşçi ve işveren sendikaları ile konfederasyonların kuruluşu, yönetimi, işleyişi, denetlenmesi,
+      çalışma ve örgütlenmesine ilişkin usul ve esaslar ile; işçilerin ve işverenlerin karşılıklı olarak ekonomik ve
+      sosyal durumları ile çalışma şartlarını belirlemek üzere <b>toplu iş sözleşmesi yapmalarına</b>, uyuşmazlıkları
+      <b>barışçı yollarla</b> çözümlemelerine, <b>grev ve lokavta</b> başvurmalarına ilişkin usul ve esasları
+      düzenlemektir.</p>
+      <div class="exam">Notlarda "Amaç" daire içine alınmış ve kenarına <b>"önemli"</b> yazılmış. 6356 sayılı Kanun'un
+      amacı dört eksen üzerinden sorulur: <b>(1)</b> sendika/konfederasyonların kuruluş-işleyiş-denetimi,
+      <b>(2)</b> <b>toplu iş sözleşmesi</b> yapılması, <b>(3)</b> uyuşmazlıkların <b>barışçı yollarla</b> çözümü,
+      <b>(4)</b> <b>grev ve lokavt</b>. Bireysel feshin usulü 4857'dedir, bu kanunda <b>değildir</b> (tuzak seçenek).</div>
+    </div>
+
+    <h2><span class="num">23</span>Sendika Özgürlüğü</h2>
+    <div class="card">
+      <p><b>1) Bireysel Sendika Özgürlüğü</b></p>
+      <ul>
+        <li><b>Olumlu (pozitif) sendika özgürlüğü</b> = sendika kurabilme, sendikaya üye olabilme (hesabı).</li>
+        <li><b>Olumsuz (negatif) sendika özgürlüğü</b> = sendikadan ayrılma, üye olmama özgürlüğü.</li>
+      </ul>
+      <p><b>2) Kolektif Sendika Özgürlüğü</b> — Güvencesi ve sınırları. Notlardaki el yazısı açıklama: çalışanların
+      <b>elde ettikleri sosyal hakları koruma</b> amacıyla <b>sendika kurma, üye olma veya toplu şekilde hareket etme</b>
+      (toplu sözleşme, grev) haklarıdır.</p>
+      <div class="exam">Notlarda olumlu/olumsuz ayrımı işaretli. Kesin ayrım: <b>Olumlu (pozitif) = sendika
+      KURABİLME / ÜYE OLABİLME</b>; <b>Olumsuz (negatif) = AYRILMA / üye olmama</b>. İki ana tür:
+      <b>bireysel</b> ve <b>kolektif</b> sendika özgürlüğü.</div>
+    </div>
+
+    <h2><span class="num">24</span>Anayasal Haklar</h2>
+    <div class="card">
+      <table>
+        <tr><th>Hak</th><th>Anayasa Maddesi</th></tr>
+        <tr><td>Yaşam Hakkı</td><td><b>2., 5. ve 17. madde</b></td></tr>
+        <tr><td>Sağlık Hakkı</td><td><b>56. madde</b></td></tr>
+        <tr><td>Çalışma ve Çalışanların Korunması</td><td><b>49. ve 50. madde</b></td></tr>
+        <tr><td>Sosyal Güvenlik Hakkı</td><td><b>60. madde</b></td></tr>
+        <tr><td>Devletin iktisadi ve sosyal ödevlerinin sınırları</td><td><b>65. madde</b></td></tr>
+      </table>
+      <div class="exam">Notlarda "Anayasal Haklar" daire içine alınmış ve her hak madde numarasıyla işaretli —
+      <b>hak ↔ madde eşleştirmesi</b> kesin sorulur. Ezber: Yaşam <b>2-5-17</b> · Sağlık <b>56</b> · Çalışma ve
+      çalışanların korunması <b>49-50</b> · Sosyal güvenlik <b>60</b> · Devletin ödevlerinin sınırı <b>65</b>.</div>
+    </div>
+
+    <h2><span class="num">25</span>İş Sağlığı ve Güvenliği — Anayasal Çerçeve ve Amaç</h2>
+    <div class="card">
+      <p><b>Amaç:</b> Çalışanın yaşam hakkının korunması ve asgari yaşam koşullarının güvence altına alınması.
+      İki ana eksen: (1) <b>Çalışanın yaşam hakkının korunması</b> ve (2) <b>Asgari yaşam koşullarının güvence altına alınması.</b></p>
+    </div>
+
+    <h2><span class="num">26</span>6331 Sayılı İş Sağlığı ve Güvenliği Kanunu — Meslek Hastalığı</h2>
+    <div class="card">
+      <h3>Tanımlar — <span class="madde">Madde 3</span> (6331 sayılı Kanun)</h3>
+      <p><b>Meslek hastalığı:</b> Mesleki risklere maruziyet sonucu ortaya çıkan hastalıktır.</p>
+      <h3><span class="madde">Madde 14</span> (5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu)</h3>
+      <p>Meslek hastalığı, sigortalının çalıştığı veya yaptığı işin niteliğinden dolayı tekrarlanan bir sebeple
+      veya işin yürütüm şartları yüzünden uğradığı <b>geçici veya sürekli hastalık, bedensel veya ruhsal engellilik</b>
+      hâlleridir.</p>
+      <div class="exam">Notlarda "Meslek Hastalığı" daire içine alınmış; iki tanım ve madde numarası işaretli.
+      Tuzak <b>kanun-madde</b> eşleştirmesidir: <b>6331 sayılı Kanun m.3</b> → "mesleki risklere maruziyet sonucu
+      ortaya çıkan hastalık"; <b>5510 sayılı Kanun m.14</b> → işin niteliği/yürütüm şartları nedeniyle geçici/sürekli
+      hastalık, bedensel/ruhsal engellilik.</div>
+    </div>
+
+    <h2><span class="num">27</span>İş Kazası ve Meslek Hastalığı Sigortasından Sağlanan Haklar</h2>
+    <div class="card">
+      <p>İş kazası sigortasından doğan haklardan yararlanabilmek için <b>prim gününe (prim ödeme gün sayısına)
+      ilişkin bir sınır bulunmamakta</b>tır; iş kazası sigortasından sağlanan haklar şunlardır:</p>
+      <ul>
+        <li><b>1) Geçici İş Göremezlik Ödeneği</b> — belli bir sigortalılık süresi/prim ödeme günü aranmaksızın her gün için.</li>
+        <li><b>2) Sürekli İş Göremezlik Geliri</b> — meslek hastalığı/iş kazası sonucu oluşan hastalık ve engellilik nedeniyle, Kurum sağlık kurulu raporuna istinaden çalışma gücü en az <b>%10</b> oranında azalmış sayılanlara bağlanır.</li>
+        <li><b>3) Ölüm Geliri, Evlenme Ödeneği ve Cenaze Ödeneği.</b></li>
+      </ul>
+      <div class="key">Sürekli iş göremezlik geliri için çalışma gücü kaybı <b>en az %10</b> olmalıdır. İş kazasında
+      <b>prim gün sınırı aranmaz</b>.</div>
+      <div class="exam">Notlarda haklar 1-2-3 numaralandırılmış, <b>"%10"</b> ve <b>"prim ödeme gün"</b> ifadeleri
+      işaretli. İki kritik bilgi: <b>(1)</b> iş kazası sigortasından yararlanmak için <b>prim ödeme gün sayısı şartı
+      aranmaz</b>; <b>(2)</b> <b>sürekli iş göremezlik geliri</b> için çalışma gücü kaybı <b>en az %10</b> olmalıdır.
+      Sağlanan haklar: geçici iş göremezlik ödeneği, sürekli iş göremezlik geliri, ölüm geliri, evlenme ve cenaze ödeneği.</div>
+    </div>
+
+    <p class="foot">Bu özet, paylaşılan 33 ders fotoğrafından çıkarılmıştır. Yazılı resmî mevzuat metni esas alınmalıdır.</p>
+  </section>
+
+  <!-- ================= TEST ================= -->
+  <section id="test">
+    <div class="test-bar">
+      <div class="score">Puan: <b id="scoreNow">0</b> / <span id="scoreTot">0</span> &nbsp;·&nbsp; Çözülen: <span id="answered">0</span>/100</div>
+      <div style="display:flex;gap:10px">
+        <button class="btn ghost" id="shuffleBtn">🔀 Karıştır</button>
+        <button class="btn ghost" id="resetBtn">↺ Sıfırla</button>
+      </div>
+    </div>
+    <div id="quiz"></div>
+  </section>
+
+  <!-- ================= AKIL KARTLARI ================= -->
+  <section id="kartlar">
+    <div class="fc-bar">
+      <div class="score">Kart <b id="fcIndex">1</b> / 100 &nbsp;·&nbsp; Bilinen: <span id="fcKnown">0</span></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn ghost" id="fcShuffle">🔀 Karıştır</button>
+        <button class="btn ghost" id="fcReset">↺ Sıfırla</button>
+      </div>
+    </div>
+    <div class="fc-stage">
+      <div class="flash" id="flash">
+        <div class="flash-inner">
+          <div class="face front">
+            <span class="tag">Soru</span><span class="cnt" id="fcCnt">1/100</span>
+            <div class="txt" id="fcFront">—</div>
+            <div class="hint">Çevirmek için karta tıkla</div>
+          </div>
+          <div class="face back">
+            <span class="tag">Cevap</span><span class="cnt" id="fcCnt2">1/100</span>
+            <div class="txt" id="fcBack">—</div>
+            <div class="hint">Geri çevirmek için tıkla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-progress"><i id="fcBar" style="width:1%"></i></div>
+    <div class="fc-nav">
+      <button class="btn ghost" id="fcPrev">← Önceki</button>
+      <button class="btn" id="fcKnow" style="background:linear-gradient(135deg,#22c55e,#16a34a)">✓ Biliyorum</button>
+      <button class="btn ghost" id="fcNext">Sonraki →</button>
+    </div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script>
+/* ---------- TAB GEÇİŞİ ---------- */
+const tabs=document.querySelectorAll('.tab'),secs=document.querySelectorAll('section');
+tabs.forEach(t=>t.onclick=()=>{
+  tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');
+  secs.forEach(s=>s.classList.remove('active'));
+  document.getElementById(t.dataset.t).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- TEST ---------- */
+const L=['A','B','C','D','E'];
+let qData=[...QUESTIONS], answered=0, score=0;
+const quiz=document.getElementById('quiz');
+function renderQuiz(){
+  quiz.innerHTML='';answered=0;score=0;
+  document.getElementById('scoreTot').textContent=qData.length;
+  updateScore();
+  qData.forEach((q,i)=>{
+    const div=document.createElement('div');div.className='q';
+    let opts=q.o.map((o,j)=>`<label class="opt" data-q="${i}" data-o="${j}"><span class="lt">${L[j]}</span>${o}</label>`).join('');
+    div.innerHTML=`<div class="q-no">SORU ${i+1}</div><div class="q-text">${q.q}</div>${opts}
+      <div class="exp" id="exp${i}"><b>Açıklama:</b> ${q.e}</div>`;
+    quiz.appendChild(div);
+  });
+  document.querySelectorAll('.opt').forEach(op=>op.onclick=()=>{
+    const qi=+op.dataset.q, oi=+op.dataset.o, q=qData[qi];
+    const group=document.querySelectorAll(`.opt[data-q="${qi}"]`);
+    if(group[0].classList.contains('disabled'))return;
+    group.forEach(g=>{g.classList.add('disabled');
+      if(+g.dataset.o===q.a)g.classList.add('correct');});
+    if(oi===q.a){score++;}else{op.classList.add('wrong');}
+    document.getElementById('exp'+qi).classList.add('show');
+    answered++;updateScore();
+  });
+}
+function updateScore(){
+  document.getElementById('scoreNow').textContent=score;
+  document.getElementById('answered').textContent=answered;
+}
+document.getElementById('resetBtn').onclick=()=>{qData=[...QUESTIONS];renderQuiz();window.scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('shuffleBtn').onclick=()=>{qData=shuffle([...QUESTIONS]);renderQuiz();window.scrollTo({top:0,behavior:'smooth'});};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+renderQuiz();
+
+/* ---------- AKIL KARTLARI ---------- */
+let fc=[...FLASHCARDS], fi=0, known=new Set();
+const flash=document.getElementById('flash');
+function renderCard(){
+  const c=fc[fi];
+  flash.classList.remove('flipped');
+  document.getElementById('fcFront').innerHTML=c.f;
+  document.getElementById('fcBack').innerHTML=c.b;
+  document.getElementById('fcIndex').textContent=fi+1;
+  document.getElementById('fcCnt').textContent=(fi+1)+'/'+fc.length;
+  document.getElementById('fcCnt2').textContent=(fi+1)+'/'+fc.length;
+  document.getElementById('fcBar').style.width=((fi+1)/fc.length*100)+'%';
+  document.getElementById('fcKnown').textContent=known.size;
+}
+flash.onclick=()=>flash.classList.toggle('flipped');
+document.getElementById('fcNext').onclick=()=>{fi=(fi+1)%fc.length;renderCard();};
+document.getElementById('fcPrev').onclick=()=>{fi=(fi-1+fc.length)%fc.length;renderCard();};
+document.getElementById('fcKnow').onclick=()=>{known.add(fc[fi].f);if(fi<fc.length-1){fi++;}renderCard();};
+document.getElementById('fcShuffle').onclick=()=>{fc=shuffle([...FLASHCARDS]);fi=0;renderCard();};
+document.getElementById('fcReset').onclick=()=>{fc=[...FLASHCARDS];fi=0;known.clear();renderCard();};
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('kartlar').classList.contains('active'))return;
+  if(e.key==='ArrowRight')document.getElementById('fcNext').click();
+  if(e.key==='ArrowLeft')document.getElementById('fcPrev').click();
+  if(e.key===' '){e.preventDefault();flash.classList.toggle('flipped');}
+});
+renderCard();
+</script>
+</body>
+</html>
